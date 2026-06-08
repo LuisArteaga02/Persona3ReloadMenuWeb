@@ -1,0 +1,463 @@
+/* style.css */
+
+/* 1. Convertimos el contenedor en una columna flexible */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem; /* Controla la separación entre el logo y los menús */
+  padding: 2rem 0; /* Un poco de respiro arriba y abajo */
+}
+
+/* 2. Eliminamos position: absolute de tu H1 */
+.logo h1 {
+  font-weight: 900;
+  font-style: italic;
+  font-size: 3rem;
+  line-height: 0.9;
+  letter-spacing: -2px;
+  text-shadow: 3px 3px 0px var(--p3r-light-blue);
+  /* position: absolute; <-- ELIMINADO */
+  transform: skewX(-10deg);
+  margin: 0; /* Evita márgenes por defecto que desalineen el texto */
+}
+
+.logo span {
+  color: var(--p3r-cyan);
+  font-size: 2.5rem;
+}
+/* --- ESTILOS DEL VIDEO DE FONDO --- */
+#bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover; /* Hace que el video llene toda la pantalla sin deformarse */
+  z-index: -2;
+}
+
+/* Oscurecemos el lado izquierdo para que el menú siempre se lea bien */
+.video-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 50vw; /* Cubre la mitad izquierda */
+  height: 100vh;
+  background: linear-gradient(to right, rgba(0, 15, 40, 0.85) 0%, rgba(0, 15, 40, 0.4) 50%, transparent 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wdth,wght@1,6..12,75,900&display=swap');
+
+body {
+    cursor: none;
+    font-family: "Nunito Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 900;
+    font-style: italic;
+    font-variation-settings:
+        "wdth" 75,
+        "YTLC" 500;
+    background: rgb(2, 43, 106);
+    background: linear-gradient(0deg, #0308be, 70%, rgba(0, 208, 255, 1) 100%);
+    color: white;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  overflow: hidden;
+}
+
+.container {
+    width: 150px;
+    height: 200px;
+
+}
+
+.text {
+    width: 100%;
+    height: 22px;
+    position: relative;
+}
+
+span {
+    position: absolute;
+    letter-spacing: -2px;
+    line-height: 0.8;
+}
+
+#m_skill,
+#m_item,
+#m_equip,
+#m_persona,
+#m_stats,
+#m_quest,
+#m_socialLink,
+#m_calendar,
+#m_system {
+    font-size: 30px;
+    transition: transform 0.12s ease-out;
+    transition: color 0.12s ease-in-out;
+}
+
+
+#m_skill {
+    color: #a1eefd;
+    transform: rotate(-28deg) translate(40px, 16px);
+    z-index: 1;
+}
+
+#m_item {
+    color: #71b2e4;
+    transform: rotate(-14deg) translate(58px, 10px);
+}
+
+#m_equip {
+    color: #90e1f2;
+    transform: rotate(-20deg) translate(44px, 10px);
+}
+
+#m_persona {
+    color: #a3f0ff;
+    transform: rotate(-18deg) translate(30px, 4px);
+}
+
+#m_stats {
+    color: #71b2e4;
+    transform: translate(58px, -4px);
+}
+
+#m_quest {
+    color: #90e1f2;
+    transform: rotate(-12deg) translate(40px, 4px);
+}
+
+#m_socialLink {
+    color: #9aebfc;
+    transform: rotate(-6deg) translate(48px, 0px);
+    z-index: 1;
+}
+
+#m_calendar {
+    color: #90e1f2;
+    transform: rotate(-4deg) translate(30px, 0px);
+}
+
+#m_system {
+    color: #6bbbfc;
+    transform: rotate(8deg) translate(52px, -8px);
+    z-index: -1;
+}
+
+#m_skill:focus,
+#m_item:focus,
+#m_equip:focus,
+#m_persona:focus,
+#m_stats:focus,
+#m_quest:focus,
+#m_socialLink:focus,
+#m_calendar:focus,
+#m_system:focus {
+    color: black;
+    outline: none;
+    z-index: 1;
+}
+
+.text div {
+    position: absolute;
+}
+
+[id^="t_"] {
+    opacity: 0;
+    transition: opacity 0.12s ease-in;
+}
+
+#t_skill {
+    width: 110px;
+    height: 110px;
+    background-color: rgba(238, 92, 92, 0.616);
+    transform: translate(18px, -38px);
+    clip-path: polygon(100% 7%, 0 63%, 93% 38%);
+    z-index: 1;
+}
+
+#t_skillw {
+    width: 110px;
+    height: 110px;
+    background-color: white;
+    transform: translate(16px, -38px);
+    z-index: 1;
+    clip-path: polygon(96% 6%, 16% 60%, 90% 38%);
+}
+
+#t_skillch {
+    font-size: 30px;
+    color: rgb(220, 20, 20);
+    transform: scale(130%) rotate(-28deg) translate(4px, 30px);
+    z-index: 1;
+}
+
+#t_skillch1 {
+    font-size: 30px;
+    color: rgb(220, 20, 20);
+    transform: scale(130%) rotate(-28deg) translate(3px, 29px);
+    z-index: 1;
+}
+
+#t_item {
+    width: 130px;
+    height: 130px;
+    background-color: rgba(238, 92, 92, 0.616);
+    transform: translate(12px, -28px);
+    clip-path: polygon(100% 0, 0 36%, 84% 33%);
+    z-index: 1;
+}
+
+#t_itemw {
+    width: 130px;
+    height: 130px;
+    background-color: white;
+    transform: translate(12px, -28px);
+    z-index: 1;
+    clip-path: polygon(91% 1%, 9% 35%, 81% 33%);
+}
+
+#t_itemch {
+    font-size: 30px;
+    color: rgb(220, 20, 20);
+    transform: scale(130%) rotate(-14deg) translate(22px, 24px);
+    z-index: 1;
+}
+
+#t_itemch1 {
+    font-size: 30px;
+    color: rgb(220, 20, 20);
+    transform: scale(130%) rotate(-14deg) translate(22px, 24px);
+    z-index: 1;
+}
+
+#t_equip {
+    width: 140px;
+    height: 140px;
+    background-color: rgba(238, 92, 92, 0.616);
+    transform: translate(12px, -36px);
+    clip-path: polygon(96% 3%, 0 44%, 80% 34%);
+    z-index: 1;
+}
+
+#t_equipw {
+    width: 140px;
+    height: 140px;
+    background-color: white;
+    transform: translate(12px, -36px);
+    z-index: 1;
+    clip-path: polygon(92% 2%, 3% 46%, 80% 34%);
+}
+
+#t_equipch {
+    font-size: 30px;
+    color: rgb(220, 20, 20);
+    transform: scale(130%) rotate(-20deg) translate(14px, 30px);
+    z-index: 1;
+}
+
+#t_equipch1 {
+    font-size: 30px;
+    color: rgb(220, 20, 20);
+    transform: scale(130%) rotate(-20deg) translate(14px, 30px);
+    z-index: 1;
+}
+
+#t_persona {
+    width: 180px;
+    height: 180px;
+    background-color: rgba(238, 92, 92, 0.616);
+    transform: translate(-4px, -49px);
+    clip-path: polygon(99% 8%, 0 40%, 88% 39%);
+    z-index: 1;
+}
+
+#t_personaw {
+    width: 180px;
+    height: 180px;
+    background-color: white;
+    transform: translate(-4px, -48px);
+    z-index: 1;
+    clip-path: polygon(93% 6%, 5% 38%, 86% 34%);
+}
+
+#t_personach {
+    font-size: 30px;
+    color: rgb(220, 20, 20);
+    transform: scale(130%) rotate(-18deg) translate(15px, 39px);
+    z-index: 1;
+}
+
+#t_personach1 {
+    font-size: 30px;
+    color: rgb(220, 20, 20);
+    transform: scale(130%) rotate(-18deg) translate(15px, 38px);
+    z-index: 1;
+}
+
+#t_stats {
+    width: 140px;
+    height: 140px;
+    background-color: rgba(238, 92, 92, 0.616);
+    transform: translate(20px, -32px);
+    clip-path: polygon(98% 11%, 0 38%, 84% 35%);
+    z-index: 1;
+}
+
+#t_statsw {
+    width: 140px;
+    height: 140px;
+    background-color: white;
+    transform: translate(20px, -31px);
+    z-index: 1;
+    clip-path: polygon(94% 10%, 4% 39%, 80% 35%);
+}
+
+#t_statsch {
+    font-size: 30px;
+    color: rgb(220, 20, 20);
+    transform: scale(130%) translate(25px, 21px);
+    z-index: 1;
+}
+
+#t_statsch1 {
+    font-size: 30px;
+    color: rgb(220, 20, 20);
+    transform: scale(130%) translate(24px, 20px);
+    z-index: 1;
+}
+
+#t_quest {
+    width: 140px;
+    height: 140px;
+    background-color: rgba(238, 92, 92, 0.616);
+    transform: translate(20px, -40px);
+    clip-path: polygon(98% 13%, 0 41%, 73% 42%);
+    z-index: 1;
+}
+
+#t_questw {
+    width: 140px;
+    height: 140px;
+    background-color: white;
+    transform: translate(20px, -39px);
+    z-index: 1;
+    clip-path: polygon(94% 11%, 3% 41%, 71% 40%);
+}
+
+#t_questch {
+    font-size: 30px;
+    color: rgb(220, 20, 20);
+    transform: scale(130%) rotate(-12deg) translate(15px, 31px);
+    z-index: 1;
+}
+
+#t_questch1 {
+    font-size: 30px;
+    color: rgb(220, 20, 20);
+    transform: scale(130%) rotate(-12deg) translate(15px, 30px);
+    z-index: 1;
+}
+
+#t_socialLink {
+    width: 210px;
+    height: 210px;
+    background-color: rgba(238, 92, 92, 0.616);
+    transform: translate(2px, -74px);
+    clip-path: polygon(100% 18%, 0 43%, 78% 44%);
+    z-index: 1;
+}
+
+#t_socialLinkw {
+    width: 210px;
+    height: 210px;
+    background-color: white;
+    transform: translate(2px, -74px);
+    clip-path: polygon(100% 22%, 0 41%, 79% 46%);
+    z-index: 1;
+}
+
+#t_socialLinkch {
+    font-size: 30px;
+    color: rgb(220, 20, 20);
+    transform: scale(130%) rotate(-6deg) translate(21px, 54px);
+    z-index: 1;
+}
+
+#t_socialLinkch1 {
+    font-size: 30px;
+    color: rgb(220, 20, 20);
+    transform: scale(130%) rotate(-6deg) translate(21px, 54px);
+    z-index: 1;
+}
+
+#t_calendar {
+    width: 200px;
+    height: 200px;
+    background-color: rgba(238, 92, 92, 0.616);
+    transform: translate(2px, -74px);
+    clip-path: polygon(100% 29%, 0 47%, 87% 52%);
+    z-index: 1;
+}
+
+#t_calendarw {
+    width: 200px;
+    height: 200px;
+    background-color: white;
+    transform: translate(2px, -74px);
+    clip-path: polygon(96% 28%, 0 47%, 84% 50%);
+    z-index: 1;
+}
+
+#t_calendarch {
+    font-size: 30px;
+    color: rgb(220, 20, 20);
+    transform: scale(130%) rotate(-4deg) translate(21px, 57px);
+    z-index: 1;
+}
+
+#t_calendarch1 {
+    font-size: 30px;
+    color: rgb(220, 20, 20);
+    transform: scale(130%) rotate(-4deg) translate(21px, 57px);
+    z-index: 1;
+}
+
+#t_system {
+    width: 180px;
+    height: 180px;
+    background-color: rgba(238, 92, 92, 0.616);
+    transform: translate(2px, -10px);
+    clip-path: polygon(100% 7%, 0 7%, 69% 32%);
+    z-index: 1;
+}
+
+#t_systemw {
+    width: 180px;
+    height: 180px;
+    background-color: white;
+    transform: translate(2px, -10px);
+    clip-path: polygon(97% 10%, 4% 5%, 67% 32%);
+    z-index: 1;
+}
+
+#t_systemch {
+    font-size: 30px;
+    color: rgb(220, 20, 20);
+    transform: scale(130%) rotate(8deg) translate(32px, 8px);
+    z-index: 1;
+}
+
+#t_systemch1 {
+    font-size: 30px;
+    color: rgb(220, 20, 20);
+    transform: scale(130%) rotate(8deg) translate(32px, 8px);
+    z-index: 1;
+}
